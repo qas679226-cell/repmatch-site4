@@ -1,0 +1,119 @@
+/* Global Smooth Scroll */
+html { 
+    scroll-behavior: smooth; 
+}
+
+/* ROI Chart Dimensions */
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 350px;
+    margin: 0 auto;
+}
+
+/* Logo Slider Animation */
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-250px * 3)); }
+}
+
+.slider {
+    background: transparent;
+    height: 60px;
+    margin: auto;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.slider::before, 
+.slider::after {
+    background: linear-gradient(to right, rgba(249, 249, 247, 1) 0%, rgba(249, 249, 247, 0) 100%);
+    content: "";
+    height: 60px;
+    position: absolute;
+    width: 100px;
+    z-index: 2;
+}
+
+.slider::after { 
+    right: 0; 
+    top: 0; 
+    transform: rotateZ(180deg); 
+}
+
+.slider::before { 
+    left: 0; 
+    top: 0; 
+}
+
+.slide-track {
+    animation: scroll 20s linear infinite;
+    display: flex;
+    width: calc(250px * 6);
+}
+
+.slide {
+    height: 60px;
+    width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Modal Backdrop */
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+}
+
+/* FAQ Accordion */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+/* Scarcity Pulse Effect */
+@keyframes pulse-red {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.scarcity-pulse {
+    animation: pulse-red 2s infinite ease-in-out;
+}
+
+/* Custom Range Slider */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: #D97706;
+    cursor: pointer;
+    margin-top: -7px;
+}
+
+input[type=range]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 4px;
+    background: #E5E7EB;
+    border-radius: 2px;
+}
